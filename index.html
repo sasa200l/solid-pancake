@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090306"><meta name="description" content="Salah QUREO Cyber AI learning assistant"><title>亗『S A L A H』亗 | QUREO CYBER AI</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="scanline"></div>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">亗</span><span>『 S A L A H 』 <b>亗</b><small>QUREO CYBER AI // EDUCATION SYSTEM</small></span></a>
+    <div class="top-right"><span class="live-dot"></span><span id="systemStatus">SYSTEM ONLINE</span><button id="logoutBtn" class="ghost hidden">LOG OUT</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-wrap">
+      <div class="hero-copy"><div class="eyebrow">[ INTELLIGENT LEARNING INTERFACE ]</div><h1>LEARN FASTER.<br><span>THINK DEEPER.</span></h1><p>AI-assisted explanations for JavaScript, Python, mathematics and financial literacy.</p><div class="terminal-line"><span>&gt;</span> INITIALIZING SECURE STUDENT ACCESS<span class="cursor">_</span></div></div>
+      <div class="panel auth-panel"><div class="panel-head"><span>AUTHENTICATION</span><span class="tiny">SECURE GATEWAY</span></div>
+        <div class="tabs"><button class="tab active" data-mode="login">SIGN IN</button><button class="tab" data-mode="register">CREATE ACCOUNT</button></div>
+        <form id="authForm"><label>STUDENT USERNAME</label><input id="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="your_username"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="10" required placeholder="At least 10 characters"><button class="primary full" type="submit" id="authSubmit">ACCESS DASHBOARD <span>↗</span></button></form><p class="hint">Passwords are securely hashed. Use a unique password and never share it.</p><div id="authError" class="error"></div>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">[ COMMAND CENTER / <span id="userLabel">STUDENT</span> ]</div><h1>AI SOLVER <span class="green">DASHBOARD</span></h1><p class="muted">Your learning workspace is ready.</p></div><div class="status-chip"><span class="live-dot"></span> AI SYSTEM <b id="aiStatus">CHECKING</b></div></div>
+      <div class="stats-grid">
+        <div class="stat panel"><span>AI SYSTEM STATUS</span><strong class="green">ONLINE</strong><small>Application server active</small></div>
+        <div class="stat panel"><span>QUESTIONS ANALYZED</span><strong id="countAnalyzed">0</strong><small>Completed analyses</small></div>
+        <div class="stat panel"><span>AI ENGINE</span><strong id="engineStatus">CHECKING</strong><small>API configuration</small></div>
+        <div class="stat panel"><span>PROCESSING STATUS</span><strong id="processingStatus">IDLE</strong><small>Live request state</small></div>
+      </div>
+      <div class="workspace">
+        <section class="panel solver-panel">
+          <div class="panel-head"><span><i class="square"></i> QUESTION ANALYZER</span><span class="tiny">MULTI-LANGUAGE ENGINE</span></div>
+          <div class="field-row"><div class="field"><label>SELECT PLATFORM / TOPIC</label><select id="platform"><option>QUREO JavaScript</option><option>QUREO Python</option><option>Financial Literacy</option><option>Mathematics</option><option>General Study</option></select></div><div class="field"><label>RESPONSE LANGUAGE</label><select id="language"><option>English</option><option>العربية</option><option>Français</option></select></div></div>
+          <label for="question">PASTE QUESTION / CODE</label><textarea id="question" rows="8" placeholder="Paste your exercise, code, or question here..."></textarea>
+          <div class="upload-row media-actions">
+            <label class="upload-box" for="imageInput"><span>＋</span><span><b>UPLOAD SCREENSHOT</b><small>Choose from gallery · max 5 MB</small></span><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label class="upload-box camera-box" for="cameraInput"><span>⌁</span><span><b>TAKE PHOTO</b><small>Open your camera · max 5 MB</small></span><input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+            <span id="fileName" class="muted small">No image selected</span>
+          </div>
+          <button id="solveBtn" class="primary solve-btn"><span class="btn-icon">⌁</span> ANALYZE WITH AI <span>↗</span></button>
+          <p class="hint">The AI may make mistakes. Review explanations and verify important results with your course materials.</p>
+          <div id="solveError" class="error"></div>
+        </section>
+        <section class="panel output-panel">
+          <div class="panel-head"><span><i class="square blue"></i> AI OUTPUT</span><span class="tiny" id="outputTag">AWAITING INPUT</span></div>
+          <div id="emptyState" class="empty-state"><div class="orb"><span>Q</span></div><h3>READY TO ANALYZE</h3><p>Submit a question or screenshot to receive an explanation.</p><div class="fake-code">await QUREO.solve(question);<br><span>// waiting for your input...</span></div></div>
+          <div id="loader" class="loader hidden"><div class="loader-ring"></div><h3>ANALYZING INPUT</h3><p>AI engine is processing your question…</p><div class="progress"><span></span></div></div>
+          <article id="answer" class="answer hidden"></article>
+        </section>
+      </div>
+      <section class="panel activity-panel"><div class="panel-head"><span><i class="square"></i> RECENT ACTIVITY</span><span class="tiny">ACCOUNT HISTORY</span></div><div id="activityList" class="activity-list"><div class="activity-empty">No completed analyses yet.</div></div></section>
+    </section>
+  </main>
+  <footer><span>QUREO CYBER AI SOLVER</span><span>SECURE LEARNING ENVIRONMENT · v1.0</span></footer>
+</div>
+<script src="/app.js"></script>
+</body></html>
